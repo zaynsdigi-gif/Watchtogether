@@ -79,6 +79,7 @@ filter:blur(8px);transition:width .4s cubic-bezier(.2,.9,.2,1),padding .4s,opaci
     const text = box.value.trim();
     if (text) { send(text); box.value = ''; }
     openSay(false);
+    if (stage.classList.contains('fs') && !native()) goNative();
   };
   box.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') openSay(false); };
 
@@ -125,17 +126,34 @@ filter:blur(8px);transition:width .4s cubic-bezier(.2,.9,.2,1),padding .4s,opaci
   document.addEventListener('fullscreenchange', sync);
   document.addEventListener('webkitfullscreenchange', sync);
 
-  exit.onclick = () => (native() ? leaveNative() : fill(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape') fill(false); });
-  $('leave')?.addEventListener('click', () => fill(false));
+  function close() {
+    fill(false);
+    if (native()) leaveNative();
+  }
+  // iPad: totoong fullscreen para mawala ang bars ng Safari (wala nito sa iPhone at Messenger)
+  function goNative() {
+    const request = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (request && !navigator.standalone) Promise.resolve(request.call(stage)).catch(() => {});
+  }
+  // Umaalis ang iPad sa fullscreen kapag lumabas ang keyboard: panatilihing puno ang page.
+  // Kapag iba ang dahilan (X o swipe ng Safari), tuluyan nang lumabas.
+  function nativeEnded() {
+    if (!native() && !say.classList.contains('open')) fill(false);
+  }
+  document.addEventListener('fullscreenchange', nativeEnded);
+  document.addEventListener('webkitfullscreenchange', nativeEnded);
+  exit.onclick = close;
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('leave')?.addEventListener('click', close);
 
   // sa window nakikinig para mauna sa fullscreen code ng app.js at reactions.js
   addEventListener('click', e => {
     if (!e.target.closest('#full')) return;
     e.stopPropagation();
-    if (native()) return leaveNative();
+    if (native() || stage.classList.contains('fs')) return close();
+    if (apple) { fill(true); return goNative(); }
     const request = stage.requestFullscreen || stage.webkitRequestFullscreen;
-    if (apple || !request) return fill(true);
+    if (!request) return fill(true);
     Promise.resolve(request.call(stage)).catch(() => fill(true));
   }, true);
 })();
