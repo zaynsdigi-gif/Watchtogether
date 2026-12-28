@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WatchTogether</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="logo">WatchTogether</header>
+
+<main id="home">
+  <h1>Movies are better together.</h1>
+  <p>Share your screen. Invite your friends. Watch in sync.</p>
+  <div class="card">
+    <input id="name" maxlength="24" placeholder="Your name">
+    <button class="btn primary" id="create">Create room</button>
+    <input id="code" maxlength="8" placeholder="Room ID">
+    <button class="btn" id="join">Join room</button>
+  </div>
+</main>
+
+<main id="room" hidden>
+  <section>
+    <div class="screen card" id="stage">
+      <video id="video" autoplay playsinline></video>
+      <div id="waiting">Waiting for the host to share a screen</div>
+    </div>
+    <div class="bar host" hidden>
+      <button class="btn" data-share="browser">Share tab</button>
+      <button class="btn" data-share="window">Share window</button>
+      <button class="btn" data-share="monitor">Share screen</button>
+      <button class="btn" id="stop">Stop sharing</button>
+      <button class="btn" id="mute">Mute audio</button>
+      <button class="btn danger" id="end">End room</button>
+    </div>
+    <div class="bar">
+      <label class="viewer">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="1"></label>
+      <button class="btn" id="sound" hidden>Turn on sound</button>
+      <button class="btn" id="full">Fullscreen</button>
+      <button class="btn" id="chatToggle">Chat</button>
+      <button class="btn" id="copy">Copy invite link</button>
+      <button class="btn" id="leave">Leave</button>
+    </div>
+    <p class="host hint" hidden>For movie sound, choose <b>Share tab</b> and turn on “Share tab audio”. Window sharing usually has no sound, and whole-screen sound works only on some systems.</p>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>Room <span id="roomId"></span></h2>
+      <p id="status">Connecting</p>
+      <p><span id="count">0</span> watching</p>
+      <ul id="people"></ul>
+    </div>
+    <div class="card" id="chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="chatForm"><input id="msg" maxlength="500" placeholder="Say something" autocomplete="off"><button class="btn primary">Send</button></form>
+    </div>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
