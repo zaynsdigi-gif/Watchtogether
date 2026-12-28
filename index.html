@@ -20,6 +20,12 @@ backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) sat
 #home .btn.ready{color:#fff;background:linear-gradient(145deg,#9b72ff,#7440dc);box-shadow:0 0 18px #8b5cf680}
 #home .btn.lit{animation:lit .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes lit{0%{transform:scale(1);filter:blur(0) brightness(1)}30%{transform:scale(1.14,1.08);filter:blur(3px) brightness(1.7);box-shadow:0 0 36px 8px #a78bfacc}60%{transform:scale(.96);filter:blur(1px) brightness(1.2)}100%{transform:none;filter:blur(0) brightness(1)}}
+#room .bar:not([hidden]){display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#room .bar.host:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+#room .bar>[hidden]{display:none}
+#room .bar .btn{width:100%;margin:0}
+#room .bar label{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;margin:0}
+#room .bar input[type=range]{width:100%}
 </style>
 </head>
 <body>
@@ -77,6 +83,7 @@ backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) sat
 <script src="./smooth.js"></script>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./reactions.js"></script>
+<script type="module" src="./overlay.js?v=3"></script>
 <script type="module" src="./ipad.js"></script>
 <script type="module">
 const [nameBox, codeBox, createBtn, joinBtn] = ['name','code','create','join'].map(id => document.getElementById(id));
