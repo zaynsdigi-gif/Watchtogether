@@ -1,18 +1,7 @@
-// Hides the host's own preview (stops the mirror tunnel) and adds a Rotate button
+// Adds a Rotate video button
 (() => {
 const stage = document.querySelector('#stage'), video = document.querySelector('#video');
-const hostBar = document.querySelector('.bar.host'), fullBtn = document.querySelector('#full');
-
-const css = document.createElement('style');
-css.textContent = `
-#stage.self video{opacity:0}
-#stage.self::after{content:"You are sharing. Your preview is hidden to prevent the mirror effect.";position:absolute;padding:24px;text-align:center;color:#8d8d99}`;
-document.head.append(css);
-
-setInterval(() => {
-  const live = video.srcObject?.getVideoTracks()[0]?.readyState === 'live';
-  stage.classList.toggle('self', !hostBar.hidden && live);
-}, 500);
+const fullBtn = document.querySelector('#full');
 
 const turns = [0, 270, 90, 180];
 let n = 0;
