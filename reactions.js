@@ -13,7 +13,8 @@ css.textContent = `
 .float{position:absolute;bottom:0;max-width:45%;opacity:0;animation:rise 1.5s linear forwards;will-change:transform,opacity}
 .float.text{padding:7px 14px;border-radius:18px;background:#000a;color:#fff;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .float img{display:block;width:clamp(64px,11vw,130px);filter:drop-shadow(0 3px 8px #000b)}
-@media(prefers-reduced-motion:no-preference){.float.text{animation:riseText 5s linear forwards}}
+#floats .float{animation:rise 1.5s linear forwards!important}
+#floats .float.text{animation:riseText 5s linear forwards!important}
 @keyframes riseText{0%{opacity:0;transform:translateY(100%)}2.4%{opacity:1}89.5%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--h) * -.62))}}
 @keyframes rise{0%{opacity:0;transform:translateY(100%)}8%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(calc(-1 * var(--h)))}}
 #reacts{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
@@ -21,7 +22,6 @@ css.textContent = `
 #reacts button:active{transform:scale(.9)}
 #reacts img{width:100%;height:100%;object-fit:contain}
 #messages img.react{display:inline-block;width:72px;vertical-align:middle}
-@media(prefers-reduced-motion:reduce){.float{animation-name:fade;bottom:8%}@keyframes fade{0%,100%{opacity:0}10%,80%{opacity:1}}}
 `;
 document.head.append(css);
 
