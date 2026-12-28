@@ -14,6 +14,12 @@ backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) sat
 .mark::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff33 50%,transparent 70%);translate:-100%;animation:shine 6s ease-in-out infinite}
 @keyframes shine{60%{translate:-100%}100%{translate:100%}}
 @media(min-width:851px){.screen{aspect-ratio:auto;height:65vh;grid-template:100%/100%}}
+#home .card{grid-template-columns:1fr 1fr}
+#home input{grid-column:1/-1}
+#home .btn{color:#ff5d73;background:var(--bg);padding-inline:8px;transition:color .2s,transform .25s,box-shadow .3s,filter .2s}
+#home .btn.ready{color:#fff;background:linear-gradient(145deg,#9b72ff,#7440dc);box-shadow:0 0 18px #8b5cf680}
+#home .btn.lit{animation:lit .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes lit{0%{transform:scale(1);filter:blur(0) brightness(1)}30%{transform:scale(1.14,1.08);filter:blur(3px) brightness(1.7);box-shadow:0 0 36px 8px #a78bfacc}60%{transform:scale(.96);filter:blur(1px) brightness(1.2)}100%{transform:none;filter:blur(0) brightness(1)}}
 </style>
 </head>
 <body>
@@ -24,8 +30,8 @@ backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) sat
   <p>Share your screen. Invite your friends. Watch in sync.</p>
   <div class="card">
     <input id="name" maxlength="24" placeholder="Your name">
-    <button class="btn primary" id="create">Create room</button>
     <input id="code" maxlength="8" placeholder="Room ID">
+    <button class="btn primary" id="create">Create room</button>
     <button class="btn" id="join">Join room</button>
   </div>
 </main>
@@ -70,5 +76,20 @@ backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) sat
 <div id="toast" role="status"></div>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./reactions.js"></script>
+<script type="module">
+const [nameBox, codeBox, createBtn, joinBtn] = ['name','code','create','join'].map(id => document.getElementById(id));
+function check() {
+  const named = nameBox.value.trim() !== '';
+  for (const [btn, ok] of [[createBtn, named], [joinBtn, named && codeBox.value.trim() !== '']]) {
+    if (ok === btn.classList.contains('ready')) continue;
+    btn.classList.toggle('ready', ok);
+    btn.classList.toggle('lit', ok);
+  }
+}
+for (const btn of [createBtn, joinBtn]) btn.addEventListener('animationend', () => btn.classList.remove('lit'));
+for (const box of [nameBox, codeBox]) box.addEventListener('input', check);
+check();
+setTimeout(check, 400); // catches a saved name or invite code filled in on load
+</script>
 </body>
 </html>
