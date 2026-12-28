@@ -2,7 +2,9 @@
 (() => {
 const MBPS = 4; // upload used PER VIEWER; lower to 2.5 if it still lags
 const md = navigator.mediaDevices;
-if (md?.getDisplayMedia) {
+// iPads report themselves as Macs, so detect them by touch support
+const mobile = navigator.maxTouchPoints > 1 && /iPad|iPhone|Android|Macintosh/.test(navigator.userAgent);
+if (md?.getDisplayMedia && !mobile) {
   const original = md.getDisplayMedia.bind(md);
   md.getDisplayMedia = (options = {}) => original({
     ...options,
@@ -14,6 +16,7 @@ if (md?.getDisplayMedia) {
 }
 
 async function boost(pc) {
+  if (mobile) return;
   for (const sender of pc.getSenders()) {
     if (sender.track?.kind !== 'video') continue;
     const p = sender.getParameters();
