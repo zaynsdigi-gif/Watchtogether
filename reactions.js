@@ -10,7 +10,7 @@ const css = document.createElement('style');
 css.textContent = `
 #stage{position:relative}
 #floats{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
-.float{position:absolute;bottom:0;max-width:45%;opacity:0;animation:rise 6s linear forwards;will-change:transform,opacity}
+.float{position:absolute;bottom:0;max-width:45%;opacity:0;animation:rise 1.5s linear forwards;will-change:transform,opacity}
 .float.text{padding:7px 14px;border-radius:18px;background:#000a;color:#fff;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .float img{display:block;width:clamp(64px,11vw,130px);filter:drop-shadow(0 3px 8px #000b)}
 @keyframes rise{0%{opacity:0;transform:translateY(100%)}8%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(calc(-1 * var(--h)))}}
