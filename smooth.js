@@ -18,7 +18,8 @@
     capture.contentHint = cfg.mode;
     const h = Number(cfg.res);
     capture.applyConstraints({
-      width: { max: Math.round(h * 16 / 9) }, height: { max: h }, frameRate: { max: Number(cfg.fps) }
+      width: { ideal: Math.round(h * 16 / 9), max: Math.round(h * 16 / 9) },
+      height: { ideal: h, max: h }, frameRate: { ideal: Number(cfg.fps), max: Number(cfg.fps) }
     }).catch(() => {}); // kung ayaw ng browser, ang sender limits pa rin ang gagana
   }
 
@@ -43,11 +44,12 @@
     const fps = Number(cfg.fps);
     p.degradationPreference = cfg.mode === 'motion' ? 'maintain-framerate' : 'maintain-resolution';
     for (const e of p.encodings) e.maxFramerate = fps;
-    if (p.encodings.length === 1) {
-      const height = track.getSettings().height || Number(cfg.res);
-      p.encodings[0].maxBitrate = BITRATE[cfg.res + '-' + cfg.fps];
-      p.encodings[0].scaleResolutionDownBy = Math.max(1, height / Number(cfg.res));
-    }
+    // ang pinakamalaking layer ang may pinakamaliit na scale-down
+    const scale = e => e.scaleResolutionDownBy || 1;
+    const top = p.encodings.reduce((x, y) => (scale(y) <= scale(x) ? y : x));
+    const height = track.getSettings().height || Number(cfg.res);
+    top.maxBitrate = BITRATE[cfg.res + '-' + cfg.fps];
+    if (p.encodings.length === 1) top.scaleResolutionDownBy = Math.max(1, height / Number(cfg.res));
     if (JSON.stringify(p) !== before) await sender.setParameters(p).catch(() => {});
   }
 
@@ -88,7 +90,7 @@
   }
 
   const style = document.createElement('style');
-  style.textContent = '#room select option{background:#17131f;color:#fff}';
+  style.textContent = '#room select option{background:#17131f;color:#fff}#room .viewer[hidden]~.delay-setting{display:none}';
   document.head.append(style);
 
   const [hostBar, viewBar] = document.querySelectorAll('#room .bar');
@@ -97,7 +99,7 @@
     select('FPS', 'fps', [['30', '30'], ['60', '60']], 'host-setting'),
     select('Priority', 'mode', [['motion', 'Smooth'], ['detail', 'Sharp']], 'host-setting')
   );
-  viewBar.prepend(
-    select('Delay', 'delay', [['0', 'Off'], ['500', '0.5 sec'], ['1000', '1 sec'], ['2000', '2 sec']], 'viewer')
+  viewBar.querySelector('.viewer').after(
+    select('Delay', 'delay', [['0', 'Off'], ['500', '0.5 sec'], ['1000', '1 sec'], ['2000', '2 sec']], 'delay-setting')
   );
 })();
