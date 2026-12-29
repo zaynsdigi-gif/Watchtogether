@@ -10,10 +10,10 @@ const css = document.createElement('style');
 css.textContent = `
 #stage{position:relative}
 #floats{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
-.float{position:absolute;bottom:0;max-width:45%;opacity:0;animation:rise 1.5s linear forwards;will-change:transform,opacity}
+.float{position:absolute;bottom:0;max-width:45%;opacity:0;animation:rise 4s linear forwards;will-change:transform,opacity}
 .float.text{padding:7px 14px;border-radius:18px;background:#000a;color:#fff;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .float img{display:block;width:clamp(64px,11vw,130px);filter:drop-shadow(0 3px 8px #000b)}
-#floats .float{animation:rise 1.5s linear forwards!important}
+#floats .float{animation:rise 4s linear forwards!important}
 #floats .float.text{animation:riseText 5s linear forwards!important}
 @keyframes riseText{0%{opacity:0;transform:translateY(100%)}2.4%{opacity:1}89.5%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--h) * -.62))}}
 @keyframes rise{0%{opacity:0;transform:translateY(100%)}8%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(calc(-1 * var(--h)))}}
@@ -68,10 +68,11 @@ new MutationObserver(changes => {
       const wrap = document.createElement('div');
       wrap.append(picture(i));
       float(wrap);
-    } else {
+    } else if (!/\s{2}$/.test(el.querySelector('small')?.textContent || '')) {
+      // message lang ang lumulutang: walang oras at pangalan, at hindi kasama ang joined/left notices
       const bubble = document.createElement('div');
       bubble.className = 'text';
-      bubble.textContent = [...el.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(': ');
+      bubble.textContent = el.lastChild.textContent.trim();
       if (bubble.textContent) float(bubble);
     }
     list.scrollTop = list.scrollHeight;
